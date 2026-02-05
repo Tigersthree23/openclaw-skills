@@ -1,0 +1,58 @@
+# Changelog
+
+## [Unreleased]
+
+### Added
+- 初始化项目
+- 添加 5 个规范化技能
+- 创建完整文档体系
+
+### Skills
+- **Airtable** - 数据库集成（专家级）
+- **Browser-auto** - 浏览器自动化（openclaw profile）
+- **GitHub** - GitHub CLI 集成
+- **Self-evolution** - 自我进化系统
+- **Amap** - 高德地图 API
+
+### Documentation
+- README.md - 项目说明
+- docs/getting-started.md - 入门指南
+- docs/skill-structure.md - 技能结构
+- docs/best-practices.md - 最佳实践
+- LICENSE - MIT 许可证
+
+---
+
+## [1.0.0] - 2026-02-05
+
+### Initial Release
+
+First release of OpenClaw Skills.
+
+#### Skills
+- Airtable - 基础版本
+- Browser-auto - 基础版本
+- GitHub - 基础版本
+- Self-evolution - 基础版本
+- Amap - 基础版本
+
+#### Documentation
+- 项目 README
+- 5 个技能的 SKILL.md
+- 完整文档体系
+- 入门指南
+- 最佳实践
+
+#### Features
+- 标准 YAML frontmatter
+- 清晰的技能描述
+- 快速开始指南
+- 最佳实践建议
+- 参考链接
+
+---
+
+**版本格式：主版本.次版本.修订版本 (MAJOR.MINOR.PATCH)**
+- **主版本**：重大变更
+- **次版本**：新功能（向后兼容）
+- **修订版本**：Bug 修复
