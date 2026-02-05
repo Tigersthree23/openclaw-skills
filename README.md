@@ -1,64 +1,137 @@
 # OpenClaw Skills
 
-规范化的 OpenClaw 技能集合，经过优化和升级，符合 skill-creator 最佳实践。
+规范化的 OpenClaw 技能集合，包含实用技能和完整文档。
+
+**注意：本仓库只包含技能定义和文档。所有敏感配置（API Keys、Tokens 等）保存在本地 `~/.openclaw/` 目录，不会上传到 GitHub。**
 
 ## 🎯 特点
 
-- ✅ **标准化** - 所有技能符合 skill-creator 标准
+- ✅ **标准化** - 所有技能符合 skill-creator 最佳实践
 - ✅ **文档化** - 完整的 README 和示例
-- ✅ **优化** - 基于实际使用经验优化
+- ✅ **安全** - 无敏感信息，配置保存在本地
 - ✅ **开源** - MIT 许可，自由使用和修改
+
+## 🔒 安全说明
+
+### 本地配置
+所有敏感配置存储在：
+- `~/.openclaw/credentials/` - API 密钥
+- `~/.openclaw/openclaw.json` - 主配置文件
+
+### 仓库内容
+本仓库**不包含**：
+- ❌ API Keys
+- ❌ Access Tokens
+- ❌ 个人信息
+- ❌ 配置文件
+
+### 安全措施
+1. **不提交敏感信息**
+   - `.gitignore` 已配置
+   - `.openclaw/` 已排除
+   - `credentials/` 已排除
+
+2. **只包含技能定义**
+   - SKILL.md（技能定义）
+   - README.md（使用说明）
+   - 其他文档
 
 ## 📦 包含技能
 
-### 1. [Airtable](skills/airtable/)
+### 1. [Airtable](skills/airtable/SKILL.md)
 **数据库集成** - 三表管理系统
-- 任务表：用户任务清单
-- 工作日志：工作记录
-- AI助手工作日志：AI 自主任务
 
-### 2. [Browser-auto](skills/browser-auto/)
-**浏览器自动化** - 完全自动化，无需扩展
-- openclaw profile：独立浏览器
-- 自动导航、截图、快照
-- 桌面快捷方式
+**功能：**
+- 任务管理
+- 工作日志
+- 数据存储
 
-### 3. [GitHub](skills/github/)
-**GitHub CLI 集成** - 代码仓库管理
-- Issues 和 PR 管理
-- CI/CD 状态检查
-- 新手学习路径
+**配置：**
+```bash
+# 本地配置文件位置
+~/.openclaw/credentials/airtable_api_key
+~/.openclaw/openclaw.json
+```
 
-### 4. [Self-evolution](skills/self-evolution/)
-**自我进化系统** - 持续学习优化
-- 搜索社区最佳实践
-- 进化循环
+### 2. [Browser-auto](skills/browser-auto/SKILL.md)
+**浏览器自动化** - 完全自动化
+
+**功能：**
+- 网页导航
+- 截图和快照
+- UI 自动化
+
+**配置：**
+```bash
+# 浏览器配置在
+~/.openclaw/openclaw.json
+```
+
+### 3. [GitHub](skills/github/SKILL.md)
+**GitHub CLI** - 代码仓库管理
+
+**功能：**
+- Issues 管理
+- PR 管理
+- 工作流状态
+
+**配置：**
+```bash
+# GitHub 配置
+~/.gitconfig
+~/.ghrc
+```
+
+### 4. [Self-evolution](skills/self-evolution/SKILL.md)
+**自我进化** - 持续学习优化
+
+**功能：**
+- 搜索最佳实践
 - 记录进化日志
-- 定期任务
+- 优化工作流
 
-### 5. [Amap](skills/amap/)
-**高德地图 API** - 地理位置服务
-- 地址转坐标
+**配置：**
+```bash
+# 进化日志位置
+~/.openclaw/workspace/EVOLUTION.md
+~/.openclaw/workspace/MEMORY.md
+```
+
+### 5. [Amap](skills/amap/SKILL.md)
+**高德地图** - 地理位置 API
+
+**功能：**
+- 地理编码
 - 周边搜索
-- 距离测量
-- 路径规划
+- 距离计算
+
+**配置：**
+```bash
+# API Key 位置（需要用户获取）
+~/.openclaw/credentials/amap_api_key
+```
 
 ## 🚀 快速开始
 
-### 安装技能
+### 1. 克隆仓库
 ```bash
-# 克隆仓库
 git clone https://github.com/<username>/openclaw-skills.git
 cd openclaw-skills
-
-# 复制到 OpenClaw workspace
-cp -r skills/* /home/zf/.openclaw/workspace/skills/
 ```
 
-### 使用技能
+### 2. 配置本地环境
+```bash
+# 复制技能到 workspace
+cp -r skills/* /home/zf/.openclaw/workspace/skills/
+
+# 添加本地配置（不提交到 Git）
+# 在 ~/.openclaw/credentials/ 添加 API Keys
+```
+
+### 3. 使用技能
 ```bash
 # 技能会自动被 OpenClaw 发现和使用
-# 在对话中直接说"使用 airtable 技能..."
+# 在对话中直接使用
 ```
 
 ## 📖 文档
@@ -69,7 +142,7 @@ cp -r skills/* /home/zf/.openclaw/workspace/skills/
 - 测试技能
 - 发布技能
 
-### [技能结构](docs/skill-structure.md)
+### [技能结构](docs/skillstructure.md)
 - 技能目录结构
 - SKILL.md 格式
 - 最佳实践
@@ -78,6 +151,25 @@ cp -r skills/* /home/zf/.openclaw/workspace/skills/
 - 编写原则
 - 文档优化
 - 版本管理
+- 安全建议
+
+## 🔒 安全最佳实践
+
+### DO ✅
+- ✅ 只提交 SKILL.md 和文档
+- ✅ 使用环境变量存储敏感信息
+- ✅ 更新 .gitignore 排除敏感文件
+  - `.openclaw/`
+  - `credentials/`
+  - `*.json`
+  - `*.key`
+  - `*secret*`
+
+### DON'T ❌
+- ❌ 不要提交 API Keys
+- ❌ 不要提交 Access Tokens
+- ❌ 不要提交个人配置
+- ❌ 不要提交账户信息
 
 ## 📋 更新日志
 
@@ -93,4 +185,4 @@ MIT License
 
 ---
 
-**OpenClaw Skills - 让技能更规范！** 🚀
+**安全第一！技能只定义功能，配置在本地！** 🔒
